@@ -1,7 +1,7 @@
 # Clario
 ## Problem Statement
 
-Managing everyday responsibilities requires significant manual effort, as important information is scattered across emails, calendars, receipts and documents. LifeAdmin AI addresses the following real-world problems:
+Managing everyday responsibilities requires significant manual effort, as important information is scattered across emails, calendars, receipts and documents. Clario addresses the following real-world problems:
 
 | Problem | Real-world example |
 |---|---|
