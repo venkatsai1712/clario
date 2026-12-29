@@ -1,0 +1,73 @@
+name: Initialize Clario
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/initialize.yml']
+permissions: {}
+jobs:
+  scaffold:
+    if: github.event.before == 'efb7bba46cdde40c98b44a27d9a0fd030b8f6f45' && github.repository == 'venkatsai1712/clario'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create the Week 1 skeleton once
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          import { mkdirSync, writeFileSync } from 'node:fs';
+          import { dirname } from 'node:path';
+          const files = {
+            "README.md": "# Clario\n\nTurn synthetic bills into tracked obligations and verify payment receipts against evidence. This is a learning project in progress.\n\n## Week 1 · Backend foundation\n\nStart with [#1](../../issues/1). Use Node 24 and Git. Run these commands from the cloned repository.\n\n```sh\ngit switch -c feature/CLA-001-health\ncd server\nnpm install\nnpm test\n```\n\nThe starter test checks the environment only. The app files contain assignment prompts. Implement #1 before running `npm run dev`. Check with `curl -i http://localhost:3000/api/v1/health`. Commit the lockfile with your first PR.\n\n| Order | Deliverable | Evidence |\n| --- | --- | --- |\n| [1](../../issues/1) | Health endpoint | Passing HTTP test |\n| [2](../../issues/2) | MongoDB startup | Successful and failed connection |\n| [3](../../issues/3) | JSON errors | 400, 404 and 500 tests |\n| [4](../../issues/4) | Account access | Register and login tests |\n| [5](../../issues/5) | Private profiles | Two users and logout replay test |\n\nUse the extra two days for debugging and review. Work on one ticket at a time.\n\nRead the [development guide](CONTRIBUTING.md), [API contracts](docs/api-contracts.md) and [architecture](docs/architecture.md). The dashboard and AI directories reserve space for later work. No real mail, payment data or external integrations this week.\n",
+            "CONTRIBUTING.md": "# Working on a ticket\n\nBefore each new issue run `git switch main` and `git pull --ff-only` from the root. Create the branch named in the issue. Read the linked material, write down the expected result and test it. In server run `npm test`. Review `git status` and stage only relevant files.\n\nFor #1 from server after implementation:\n\n```sh\ngit add src/app.js src/server.js tests/integration/health.test.js package-lock.json\ngit diff --cached\ngit commit -m \"feat: add health endpoint (CLA-001)\"\ngit push -u origin feature/CLA-001-health\n```\n\nOpen a PR to main with “Closes #1”. Include your testing evidence and request review. Merge after reviewing the diff and resolving failures. At stand-up share completed work, next step and one blocker or question.\n\n## Local development\n\nStart with Node 24. The scripts load server/.env when present. From #2 copy .env.example to .env. Set MONGODB_URI to a local development database or dedicated Atlas database. From #4 supply a fresh random session secret locally and set a separate TEST_MONGODB_URI ending in /clario_test. Never log credentials or use production data. Use test fixtures with unique addresses and remove only those fixtures.\n\nPrefer one failing test and a short reproduction when asking for help. Include what you expected and what happened.\n",
+            "docs/api-contracts.md": "# Week 1 contracts\n\nAll paths start with /api/v1. Use JSON except for 204. Public user fields are id (string) and email. Auth inputs are email and password strings. Normalize email by trimming and lowercasing. Preserve password whitespace. For registration require 15–128 characters.\n\n| Method | Path | Success | Errors |\n| --- | --- | --- | --- |\n| GET | /health | 200 `{\"success\":true,\"message\":\"Clario API is running\"}` | — |\n| POST | /auth/register | 201 `{\"success\":true,\"user\":{\"id\":\"…\",\"email\":\"a@example.test\"}}` | 400 VALIDATION_ERROR, 409 EMAIL_TAKEN |\n| POST | /auth/login | 200 same user envelope and a session cookie | 400 VALIDATION_ERROR, 401 INVALID_CREDENTIALS |\n| GET | /users/me | 200 same user envelope | 401 UNAUTHENTICATED |\n| POST | /auth/logout | 204 empty | 401 UNAUTHENTICATED |\n\nFailure example — `{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Route not found\"}}`. Use 400 INVALID_JSON for broken JSON, 404 NOT_FOUND for missing routes, 500 INTERNAL_ERROR for unexpected failures. Return a safe message. Never return raw exception details.\n",
+            "docs/architecture.md": "# Product and design\n\nOne Express app. Routes select handlers, controllers translate HTTP input, services enforce business rules and Mongoose models persist data. Keep app creation independent of listening and connecting. For #4 expose a factory to inject a test session store and keep the default app import working. Use HttpOnly and SameSite=Lax cookies for local work. Enable Secure over HTTPS before deployment.\n\n## Data ownership\n\nUsers have a unique normalized email, passwordHash and timestamps. Store only userId as identity in the server-side session. Resolve /users/me from that ID. Scope all future bill queries to the authenticated owner.\n\n## Later milestones\n\n1. Store source events with unique (userId, externalId). Track obligations with userId, reference, amount in paise, currency, due date, status and evidence.\n2. A model proposes fields and quoted evidence from synthetic text. Validate the schema and verify amounts and identifiers against the source.\n3. Match receipts by owner, issuer, unique bill reference, amount and currency. Route ambiguous matches to review. Semantic retrieval may suggest candidates. It cannot authorize completion.\n4. Show pending bills and reminders in React. Evaluate extraction and false completions on held-out examples before deployment.\n",
+            ".gitignore": "node_modules/\n.env\n.env.*\n!.env.example\ncoverage/\ndist/\n*.log\n.DS_Store\n",
+            ".github/pull_request_template.md": "Closes #\n\n## What changed and why\n\n## How to reproduce and test\n\n## One design decision or open question\n\n- [ ] Acceptance criteria verified\n- [ ] No secrets, cookies or personal data in diff or evidence\n",
+            "server/.env.example": "PORT=3000\nMONGODB_URI=mongodb://127.0.0.1:27017/clario_dev\nTEST_MONGODB_URI=mongodb://127.0.0.1:27017/clario_test\nSESSION_SECRET=\n",
+            "server/package.json": "{\n  \"name\": \"clario-server\",\n  \"version\": \"0.1.0\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"engines\": {\n    \"node\": \">=22.14\"\n  },\n  \"scripts\": {\n    \"dev\": \"node --watch --env-file-if-exists=.env src/server.js\",\n    \"start\": \"node --env-file-if-exists=.env src/server.js\",\n    \"test\": \"vitest run\"\n  },\n  \"dependencies\": {\n    \"express\": \"^5.1.0\",\n    \"mongoose\": \"^8.18.0\",\n    \"zod\": \"^4.1.0\",\n    \"express-session\": \"^1.18.2\",\n    \"connect-mongo\": \"^5.1.0\",\n    \"argon2\": \"^0.44.0\"\n  },\n  \"devDependencies\": {\n    \"vitest\": \"^4.0.0\",\n    \"supertest\": \"^7.1.4\"\n  }\n}\n",
+            "server/tests/unit/setup.test.js": "import { expect, test } from 'vitest';\nimport express from 'express';\nimport request from 'supertest';\n\ntest('HTTP test dependencies load', () => {\n  expect(express).toBeTypeOf('function');\n  expect(request).toBeTypeOf('function');\n});\n",
+            "datasets/sample-emails.json": "[\n  {\n    \"externalId\": \"e1\",\n    \"text\": \"Demo Power bill B17 for INR 1450 due 2027-01-10.\"\n  },\n  {\n    \"externalId\": \"e2\",\n    \"text\": \"Demo Power received INR 1450 for bill B17.\"\n  },\n  {\n    \"externalId\": \"e3\",\n    \"text\": \"Save on energy this weekend. See our offers.\"\n  }\n]",
+            "server/src/app.js": "// TODO CLA-001 — Serve a health check. See issue #1.\n",
+            "server/src/server.js": "// TODO CLA-001 — Serve a health check. See issue #1.\n",
+            "server/src/config/database.js": "// TODO CLA-002 — Validate configuration and connect MongoDB. See issue #2.\n",
+            "server/src/config/env.js": "// TODO CLA-002 — Validate configuration and connect MongoDB. See issue #2.\n",
+            "server/src/middleware/errors.js": "// TODO CLA-003 — Return consistent JSON errors. See issue #3.\n",
+            "server/src/modules/users/user.model.js": "// TODO CLA-004 — Register users and start login sessions. See issue #4.\n",
+            "server/src/modules/auth/auth.routes.js": "// TODO CLA-004 — Register users and start login sessions. See issue #4.\n",
+            "server/src/modules/auth/auth.controller.js": "// TODO CLA-004 — Register users and start login sessions. See issue #4.\n",
+            "server/src/modules/auth/auth.service.js": "// TODO CLA-004 — Register users and start login sessions. See issue #4.\n",
+            "server/src/modules/auth/auth.validation.js": "// TODO CLA-004 — Register users and start login sessions. See issue #4.\n",
+            "server/src/middleware/requireUser.js": "// TODO CLA-005 — Protect profiles and verify logout. See issue #5.\n",
+            "server/src/modules/users/user.routes.js": "// TODO CLA-005 — Protect profiles and verify logout. See issue #5.\n",
+            "server/src/modules/users/user.controller.js": "// TODO CLA-005 — Protect profiles and verify logout. See issue #5.\n",
+            "client/src/components/.gitkeep": "\n",
+            "client/src/pages/.gitkeep": "\n",
+            "client/src/services/.gitkeep": "\n",
+            "server/tests/integration/.gitkeep": "\n",
+            "server/tests/fixtures/.gitkeep": "\n",
+            "server/src/jobs/.gitkeep": "\n",
+            "server/src/modules/emails/.gitkeep": "\n",
+            "server/src/modules/obligations/.gitkeep": "\n",
+            "server/src/modules/reminders/.gitkeep": "\n",
+            "server/src/modules/activities/.gitkeep": "\n",
+            "server/src/ai/providers/.gitkeep": "\n",
+            "server/src/ai/prompts/.gitkeep": "\n",
+            "server/src/ai/schemas/.gitkeep": "\n",
+            "server/src/ai/extraction/.gitkeep": "\n",
+            "server/src/ai/retrieval/.gitkeep": "\n",
+            "server/src/ai/evaluation/.gitkeep": "\n",
+            ".github/ISSUE_TEMPLATE/feature.md": "---\nname: Feature\nabout: Define one deliverable\n---\n## Goal\n\n## Learn first\n\n## Files and steps\n\n## Acceptance tests\n\n## Interview question\n",
+            ".github/ISSUE_TEMPLATE/bug.md": "---\nname: Bug\nabout: Report a reproducible failure\n---\n## Reproduction with synthetic data\n\n## Expected and actual behavior\n\n## Regression test\n"
+          };
+          for (const [path, content] of Object.entries(files)) {
+            mkdirSync(dirname(path), { recursive: true });
+            writeFileSync(path, content, { flag: path === 'README.md' ? 'w' : 'wx' });
+          }
+          NODE
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md CONTRIBUTING.md .gitignore .github/ISSUE_TEMPLATE .github/pull_request_template.md server client datasets docs
+          git commit -m "chore: scaffold Clario and document Week 1 contracts"
+          git push origin HEAD:main
