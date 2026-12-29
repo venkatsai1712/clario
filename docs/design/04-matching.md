@@ -1,5 +1,7 @@
 # Receipts, reminders and review
 
+> For interactive use follow [the receipt approval rules](07-intelligence.md). Automatic completion below is limited to isolated test fixtures. Confirm an exact match before expecting a completed bill in the dashboard.
+
 [Guide index](README.md) · [Storage rules](02-storage.md)
 
 ## 16. Find candidates

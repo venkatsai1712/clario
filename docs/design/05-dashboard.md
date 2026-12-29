@@ -1,5 +1,7 @@
 # Dashboard and release
 
+> For interactive use follow [the receipt approval rules](07-intelligence.md). Automatic completion below is limited to isolated test fixtures. Confirm an exact match before expecting a completed bill in the dashboard.
+
 [Guide index](README.md) · [Open the layout at full size](dashboard.svg)
 
 ## 21. One page, two views
@@ -62,4 +64,4 @@ Close connections and clear only test records. Run npm ci and npm test from serv
 
 Use a clean directory and fresh synthetic account. Start MongoDB, configure server/.env from the example, install both lockfiles using npm ci and build client. To serve one origin, register express.static for client/dist after the API routes and before the missing-route handler. Keep unknown API paths as JSON errors. This single page needs no catch-all router.
 
-Show e1, repeat e1, process e4, show the mismatch, then settle with e2. Explain the difference between a proposed amount and verified evidence. Show history and log out. Verify a refresh cannot restore the account. For a local demo state the address and limitations in docs/demo.md. Public hosting is optional. Before any deployment check HTTPS cookie settings, secrets, isolated demo data, and access controls. Never claim a live deployment or real evaluation without testing it.
+Show e1, repeat e1, process e4, show the mismatch, then import e2 and confirm the exact match. Explain the difference between a proposed amount and verified evidence. Show history and log out. Verify a refresh cannot restore the account. For a local demo state the address and limitations in docs/demo.md. Public hosting is optional. Before any deployment check HTTPS cookie settings, secrets, isolated demo data, and access controls. Never claim a live deployment or real evaluation without testing it.

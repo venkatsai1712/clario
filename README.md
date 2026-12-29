@@ -1,8 +1,8 @@
 # Clario
 
-Clario tracks bills from email. A bill opens a pending item. A receipt can close it when the issuer, reference, amount and currency agree. If two bills look alike, the user gets the final say.
+Clario tracks bills from email. A bill opens a pending item. Clario checks a receipt against the issuer, reference, amount and currency. The owner reviews the evidence before marking a bill paid.
 
-The API is under development. Sample messages live in [datasets](datasets/sample-emails.json).
+The API is under development. The [connected demo design](docs/design/06-inbox.md) uses a dedicated Gmail test inbox with invented messages. Sample messages live in [datasets](datasets/sample-emails.json).
 
 ## Local setup
 

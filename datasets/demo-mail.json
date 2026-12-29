@@ -1,0 +1,26 @@
+[
+  {
+    "id": "previous",
+    "text": "Demo Power bill B16 for INR 1300 due 2026-12-10."
+  },
+  {
+    "id": "current",
+    "text": "Demo Power bill B17 for INR 1450 due 2027-01-10."
+  },
+  {
+    "id": "short",
+    "text": "Demo Power received INR 1400 for bill B17."
+  },
+  {
+    "id": "paid",
+    "text": "Demo Power received INR 1450 for bill B17."
+  },
+  {
+    "id": "offer",
+    "text": "Save on energy this weekend. See our offers."
+  },
+  {
+    "id": "pending",
+    "text": "Payment for bill B17 is pending."
+  }
+]

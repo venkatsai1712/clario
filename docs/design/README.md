@@ -9,10 +9,15 @@ Start with [the health endpoint](01-server.md#1-health). Read one numbered secti
 | #11–15 | [Extraction](03-extraction.md) | Turn e1 into a bill using an offline provider |
 | #16–20 | [Matching and review](04-matching.md) | Prove why a receipt did or did not close a bill |
 | #21–24 | [Dashboard and demo](05-dashboard.md) | Run the same example from a browser and measure errors |
+| #25–27 | [Connected inbox](06-inbox.md) | Import labelled Gmail and survive a restart |
+| #28–30 | [Evidence and approval](07-intelligence.md) | Compare model output and show an owner-confirmed receipt |
+| #31–33 | [Operation and demo](08-reliability.md) | Reproduce a clean run and show measurements |
 
-## The smallest useful build
+## Two checkpoints
 
-One Express process, one MongoDB database and one React page. Use JavaScript modules and npm. No inbox login, real payments, vector database, agent framework or external queue. Run the scheduled function in the API process. Start with synthetic mail and a fake provider. Keep #17 as a local experiment. A live API key and hosting are optional. Do not report fake predictions as real AI results.
+Finish #1–24 offline first. The connected portfolio milestone adds real Gmail, measured live extraction, cited bill history and a recovery test. One Express process, one MongoDB database and one React dashboard. The local runner shares the API process. No Redis, agent framework or vector database. Use dedicated synthetic test data. The live milestone requires real credentials for verification, never for CI. Hosting remains optional.
+
+For the dashboard, every receipt requires owner approval. The automatic path is an isolated test of matching logic. Use [the final decision policy](07-intelligence.md) for every interactive session.
 
 ## Follow one request
 
@@ -41,7 +46,7 @@ Use [the three messages](../../datasets/sample-emails.json) with a fresh test ac
 | Repeat e1 | Same E1 and B1 | Still one row |
 | Process e3 | Ignored | No change |
 | Process a receipt for B17 worth INR 1400 | Review, amount mismatch | B1 stays open |
-| Process e2 | B1 completed, receipt linked | No pending reminder |
+| Process e2 and confirm | B1 completed, receipt linked | No pending reminder |
 
 ## Shared conventions
 
