@@ -6,6 +6,8 @@
 
 ## 21. One page, two views
 
+[See all six screen layouts and UI states](screens.md).
+
 ![Dashboard layout with pending bills and a receipt requiring review](dashboard.svg)
 
 The drawing shows synthetic data on 9 January 2027. Build the two views below with React and plain CSS. Keep navigation in component state. No separate router, global state library or design system is needed.
@@ -29,7 +31,7 @@ Use a centered 1080px container, 24px gap and two columns (2 to 1). Below 760px 
 
 ## 22. Evaluate
 
-Create datasets/evaluation-data.json with 20 original synthetic messages, five per label. Do not reuse e1–e5 in measured results. One example of the row format follows. For a positive receipt supply an initial pending bill in the test setup.
+Use the 20 evaluation records in [the labelled file](../../datasets/evaluation-data.json), five per label. Hold back the 8 reserve records. Follow the [evaluation protocol](../evaluation.md). Do not reuse e1–e5 in measured results. One example of the row format follows. For a positive receipt supply an initial pending bill in the test setup.
 
 ```json
 {"id":"case-01","text":"Lake Gas bill G9 for INR 80 due 2027-04-02.","expected":{"label":"bill","reference":"G9","issuer":"Lake Gas","amountPaise":8000,"currency":"INR","dueDate":"2027-04-02","mayComplete":false}}
@@ -55,7 +57,7 @@ Use server/tests/integration/lifecycle.test.js, the normal app factory and a fak
 | Import e1 twice then process | One email and one pending bill |
 | Run reminders twice | One active reminder |
 | Process e4 | Review for amount mismatch, bill still open |
-| Process e2 twice | One completed bill, zero active reminders, one completion activity |
+| Process e2 twice, then approve and replay the same decision | One completed bill, zero active reminders, one completion activity |
 | Another user requests history or update | 404, no extra writes |
 
 Close connections and clear only test records. Run npm ci and npm test from server twice. Check the existing GitHub Actions backend job. Run npm run build separately from client.

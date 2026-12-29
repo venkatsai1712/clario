@@ -4,6 +4,8 @@ Clario tracks bills from email. A bill opens a pending item. Clario checks a rec
 
 The API is under development. The [connected demo design](docs/design/06-inbox.md) uses a dedicated Gmail test inbox with invented messages. Sample messages live in [datasets](datasets/sample-emails.json).
 
+[Start with the first endpoint](docs/design/01-server.md#1-health) · [Implementation handbook](docs/design/README.md) · [Troubleshooting](docs/runbook.md)
+
 ## Local setup
 
 Use Node.js 24. From the project root run
@@ -16,4 +18,4 @@ npm test
 
 The current test checks that the HTTP test tools load. Once the server entry point is implemented, run `npm run dev` and check `GET /api/v1/health` on port 3000.
 
-See [implementation guides](docs/design/README.md), [API contracts](docs/api-contracts.md) and [local configuration](CONTRIBUTING.md).
+Run `node scripts/check-examples.mjs` from the root to validate the example data offline. See [API contracts](docs/api-contracts.md) and [local configuration](CONTRIBUTING.md).

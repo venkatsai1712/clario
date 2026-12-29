@@ -24,9 +24,9 @@ For unmatched receipts try a small experiment with synthetic issuer aliases. Ret
 
 Review conditional writes and replay protection.
 
-Only a verified receipt with one exact candidate can complete a pending bill. Save its event id and timestamp. Send ambiguous or conflicting receipts to review.
+A verified receipt can propose an exact candidate. Only the owner approves interactive completion. Save its event id and timestamp. Send ambiguous or conflicting receipts to review.
 
-- [ ] e2 closes B17 once. Replay does nothing. A partial payment, two candidates or a different currency never auto-close.
+- [ ] e2 opens review. Approving B17 closes it once. Replay does nothing. A partial payment, two candidates or a different currency never auto-close.
 
 ## CLA-019 · Schedule reminders
 
@@ -40,7 +40,7 @@ Use node-cron for a daily in-app reminder in Asia/Kolkata. Flag overdue, due tod
 
 Review audit records and authorization.
 
-Expose an owned review queue. Allow confirm or dismiss after showing the evidence. Record actor, source, time, reason and previous/new status. Include automatic completions in history.
+Expose an owned review queue. Allow confirm or dismiss after showing the evidence. Record actor, source, time, reason and previous/new status. Record the owner's confirmation. Automatic matches are tested in isolation only.
 
 - [ ] Dismiss leaves a bill open. Confirm affects one owned bill once. Foreign requests return 404. History explains each decision.
 

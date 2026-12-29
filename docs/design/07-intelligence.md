@@ -14,7 +14,7 @@ Keep the interfaces from #11–15. In providers/rules.js recognize the simple sa
 
 Live mode is an explicit opt-in. Keep keys in the server environment. Check current [Gemini data terms](https://ai.google.dev/gemini-api/terms). Never send headers, addresses, user messages, credentials or arbitrary imported data. Do not silently replace a failed real call with fixture output.
 
-Use the [#22 scoring rules](05-dashboard.md) and 20 new examples split equally among the four labels. Freeze expected fields before comparison. Run the rules path first. Then run a separate opt-in Gemini measurement, at most one request per example with a 20-call ceiling. A timeout counts as a failed case. No automated live run in CI.
+Use the [#22 scoring rules](05-dashboard.md) and the 20 evaluation rows from [the labelled dataset](../../datasets/evaluation-data.json), split equally among the four labels. Freeze expected fields before comparison. Run the rules path first. Then run a separate opt-in Gemini measurement, at most one request per example with a 20-call ceiling. A timeout counts as a failed case. No automated live run in CI.
 
 Record date, input revision, prompt version, model id, number attempted, number failed, latency, precision and recall per label, amount and deadline matches, unsupported proposals and actual unauthorized completions. Report numerator and denominator even for zero failures. Measure dangerous proposals separately because the approval gate blocks completion regardless of model quality. Do not extrapolate a 20-case result to all mail.
 

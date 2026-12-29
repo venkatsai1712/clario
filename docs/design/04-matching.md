@@ -22,7 +22,7 @@ Keep this separate from the application. In ai/retrieval/rank.js use rank(queryV
 
 Use a fixture query “Demo Electricity” with [1,0]. Give Demo Power [1,0], Demo Water [0,1] and a foreign account [1,0]. Expect only the first two in that order. Repeat with an empty list. Synthetic vectors test ranking only. Real embeddings are optional. For real labelled cases compare exact matches against correct ids appearing in the top three. Count cases with no valid answer separately. Stop here without adding a vector database.
 
-## 18. Close a verified bill
+## 18. Propose a match and protect against replay
 
 In modules/obligations/reconcile.js implement reconcile(ownerId,eventId). Call it from #15. Use the saved original text and validated candidate. All writes stay on the server.
 
@@ -34,7 +34,9 @@ flowchart TD
   D -->|No| E[Open review]
   D -->|Yes| F{Exactly one pending match?}
   F -->|No| E
-  F -->|Yes| G[Conditional update]
+  F -->|Yes| K{Approved by owner?}
+  K -->|No| E
+  K -->|Yes| G[Conditional update]
   G --> H{Updated?}
   H -->|Yes| I[Link event and cancel reminders]
   H -->|No| J[Reload receipt link]
@@ -42,7 +44,7 @@ flowchart TD
   J -->|Other change| E
 ```
 
-Reuse #8 with the expected matching fields in the write filter. Set completed, completedAt, completionSource=receipt and receiptEventId in one bill update. Then set the event to processed with obligationId. A replay repairs missing event links, reminders and history before returning. A mismatch never overwrites a manual completion. The unique receipt index prevents one payment closing two bills.
+Reuse #8 with the expected matching fields in the write filter. Set completed, completedAt, completionSource=review for an owner decision (receipt only in isolated tests) and receiptEventId in one bill update. Then set the event to processed with obligationId. A replay repairs missing event links, reminders and history before returning. A mismatch never overwrites a manual completion. The unique receipt index prevents one payment closing two bills.
 
 ## 19. One reminder per local day
 
@@ -63,6 +65,6 @@ An Email in review state is the queue item. No review collection. Use modules/em
 | POST /reviews/:eventId/resolve | Body `{"decision":"confirm","billId":"B1"}` or `{"decision":"dismiss"}`. Use a real id. Return 200 {success:true,state,obligationId}. |
 | GET /obligations/:id/activities | 200 {success:true,items:[{source,reason,from,to,createdAt}]}, newest first. Check bill ownership first. |
 
-Allow confirmation only for a verified receipt with multiple exact matches. Recompute candidates before writing. Require a selected owned exact match still pending. A wrong amount can be dismissed only. A user can separately mark a bill paid manually. A foreign event or bill returns 404. An invalid choice returns 400. A stale or conflicting decision returns 409 REVIEW_CHANGED. An identical replay returns the prior result.
+Allow confirmation only for a verified receipt with one or more exact matches. Recompute candidates before writing. Require a selected owned exact match still pending. A wrong amount can be dismissed only. A user can separately mark a bill paid manually. A foreign event or bill returns 404. An invalid choice returns 400. A stale or conflicting decision returns 409 REVIEW_CHANGED. An identical replay returns the prior result.
 
 Confirm calls the completion path with source review. Dismiss sets dismissed on the event without changing any bill. Guard each write by the expected current state. Use Activity fields ownerId, optional obligationId, optional eventId, actorId (null for automatic), source, reason, from, to, createdAt and key. Make (ownerId,key) unique. Upsert by complete/<billId> or dismiss/<eventId>. Persist a dismissal even without a bill. Verify one history entry after a retry. For this single-process demo process decisions sequentially per event. Multi-process atomicity is outside this build.

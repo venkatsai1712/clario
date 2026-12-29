@@ -2,6 +2,8 @@
 
 [Guide index](README.md) · [Input examples](../../datasets/sample-emails.json)
 
+[Final collection definitions and indexes](data.md)
+
 ## Collections
 
 ```mermaid
@@ -29,16 +31,16 @@ Use Mongoose model names User, Obligation, Email, Reminder and Activity. BILL in
 
 | Email field | Type and rule |
 | --- | --- |
-| ownerId, externalId | User id and nonblank trimmed source identifier |
+| ownerId, source, externalId | User id, server-assigned manual or gmail source and nonblank trimmed identifier |
 | text, receivedAt | Original unmodified message and server time. Reject blank text. |
-| state | received, ignored, review, receipt_pending, processed or dismissed |
+| state | received, ignored, review, receipt_pending, resolving, processed or dismissed |
 | candidate, reason | Validated extraction from #13 and a short review code. Optional until processing. |
 | obligationId | Optional link to the resulting or settled bill |
 
 Indexes in order of introduction
 
 - #7 Obligation (ownerId, status, dueDate, _id) ascending.
-- #10 Email unique (ownerId, externalId).
+- #10 Email unique (ownerId, source, externalId).
 - #15 Obligation unique (ownerId, sourceEventId) only when sourceEventId is an ObjectId.
 - #16 Obligation (ownerId, status, issuerKey, referenceKey).
 - #18 Obligation unique (ownerId, receiptEventId) only when receiptEventId is an ObjectId.

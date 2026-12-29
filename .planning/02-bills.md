@@ -40,7 +40,7 @@ POST /api/v1/emails accepts externalId and text from datasets/sample-emails.json
 
 Review unique indexes and duplicate key errors.
 
-Enforce uniqueness on owner plus externalId. Return the original id on an identical retry. Treat changed content for the same key as a conflict.
+Enforce uniqueness on ownerId, source and externalId. Return the original id on an identical retry. Treat changed content for the same key as a conflict.
 
 - [ ] Send two simultaneous copies. Expect one 201, one 200 and one row. Changed text gets 409. A second owner can reuse the id.
 

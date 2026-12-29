@@ -13,6 +13,20 @@ Start with [the health endpoint](01-server.md#1-health). Read one numbered secti
 | #28–30 | [Evidence and approval](07-intelligence.md) | Compare model output and show an owner-confirmed receipt |
 | #31–33 | [Operation and demo](08-reliability.md) | Reproduce a clean run and show measurements |
 
+## Find the detail you need
+
+| When you are working on… | Open |
+|---|---|
+| First run, local MongoDB, Google tester or Gemini | [Environment and setup](../setup.md) · [Example configuration](../../server/.env.example) |
+| A new service or request | [Function contracts](functions.md) · [HTTP reference](../api-contracts.md) · [Copyable examples](../examples/http.json) |
+| Schemas, indexes and state | [Final data model](data.md) · [Request sequences](flows.md) |
+| React | [Screen layouts and state transitions](screens.md) |
+| Model accuracy | [Evaluation protocol](../evaluation.md) · [Labelled inputs](../../datasets/evaluation-data.json) |
+| A failing test | [Troubleshooting](../runbook.md) |
+| An interview or demo | [33 questions and trade-offs](interview.md) · [Demo script](../demo.md) |
+
+Use the numbered guides in order. The shared references above describe the final behavior. Earlier exercises can run with an injected provider, a controlled clock and no Google credentials. No ticket requires a real financial transaction.
+
 ## Two checkpoints
 
 Finish #1–24 offline first. The connected portfolio milestone adds real Gmail, measured live extraction, cited bill history and a recovery test. One Express process, one MongoDB database and one React dashboard. The local runner shares the API process. No Redis, agent framework or vector database. Use dedicated synthetic test data. The live milestone requires real credentials for verification, never for CI. Hosting remains optional.

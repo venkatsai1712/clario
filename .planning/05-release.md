@@ -10,13 +10,13 @@ Review React state, forms and fetch.
 
 Set up Vite in client. Start with login and a due-date list. In a second sitting add a sample email import and review panel with evidence, confirm and dismiss. Use a same-origin API proxy.
 
-- [ ] Show empty, loading and error states. Import e1 then e2 and verify B17 moves from pending to completed after refresh.
+- [ ] Show empty, loading and error states. Import e1 then e2, approve the match and verify B17 moves from pending to completed after refresh.
 
 ## CLA-022 · Measure extraction quality
 
 Review labelled examples, precision, recall and field accuracy.
 
-Freeze a held-out set of synthetic bills, receipts, offers and ambiguous cases. Begin with 20, expand toward 100 as formats vary. Run a separate evaluation command and record prompt and model versions.
+Use the supplied 20 evaluation cases and keep the eight reserve cases separate. Run a separate evaluation command and record prompt and model versions.
 
 - [ ] Report counts, denominators, classification precision and recall, exact field matches and false completions. Show errors and distinguish fixture tests from live measurements.
 

@@ -1,13 +1,14 @@
-# Data flow
+# Architecture
 
-Express routes pass validated requests to services. Services enforce ownership and business rules. Mongoose persists the records. Importing the app should neither open a socket nor connect to MongoDB.
+Clario uses one Express process, MongoDB and a React client. The worker claims persisted email jobs inside the API process. Google credentials remain server-side. Only approved synthetic text may leave the connected demo. No external payment is performed.
 
-## Ownership
+- [Service boundaries and ownership](design/functions.md)
+- [Collections and indexes](design/data.md)
+- [HTTP examples](api-contracts.md)
+- [Request and recovery diagrams](design/flows.md)
 
-A session identifies one user. Each query for an email, bill or reminder includes that user's ID. A user's email is normalized and unique. Passwords are stored as Argon2id hashes.
+## The decision boundary
 
-## Example
+The model proposes. Backend code checks the supporting text, owner, reference, issuer, currency and amount. For an interactive receipt, only the owner can confirm a qualifying bill. Even one exact match stays pending until approval. Isolated matching tests may use an injected automatic decision. There is no public switch for automatic completion.
 
-In [the sample messages](../datasets/sample-emails.json), e1 and e2 mention the same bill, B17. They are separate events. Importing e1 twice should create one bill. Importing e2 can settle it once. The offer in e3 should do neither.
-
-An extractor proposes fields and quotes from the email. The service verifies the source, issuer, bill reference, amount in paise and currency. An account number alone can recur every month. If the evidence cannot identify one bill, keep the bill open for review.
+A manual completion and a receipt approval both use a conditional pending-state update. Duplicate imports are scoped by owner, source and externalId. A replay checks existing links before any new match. A review can be finished work for the runner while still waiting for its owner.

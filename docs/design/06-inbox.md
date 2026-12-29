@@ -31,7 +31,7 @@ In gmail.client.js resolve the exact label id. Fail closed if missing. Call [mes
 
 In sync.service.js skip known source ids before messages.get(format full). Check the label again and ignore attachments, HTML-only bodies and bodies over 4 KiB. Traverse MIME parts, use one text/plain part and decode base64url as UTF-8. Normalize CRLF and trim outer whitespace for comparison. Require an exact match to one of the invented approved bodies. Otherwise count a skip and discard the data. Never use a provider id or subject as an instruction. Only pass approved canonical text to external models. Keep the test set separate from this allowlist.
 
-Build externalId from a stable account namespace and Gmail message id. Use a unique compound key (ownerId,source,externalId) to distinguish gmail from manual. Migrate existing events to manual and create the new unique index before retiring the old index in the development database. Do not silently drop data. Derive source only from the internal caller. A public request cannot choose fixture mode. Reuse ingestEmail from #9. Responses and logs contain counts, never raw mail.
+Build externalId from a stable account namespace and Gmail message id. Use a unique compound key (ownerId,source,externalId) to distinguish gmail from manual. The final index starts in #10. If upgrading an older development database, use the [index migration checks](data.md). Do not silently drop data. Derive source only from the internal caller. A public request cannot choose fixture mode. Reuse ingestEmail from #9. Responses and logs contain counts, never raw mail.
 
 ## 27. Background work without another database
 
