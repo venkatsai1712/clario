@@ -3,7 +3,7 @@ import request from "supertest";
 import app from "../../src/app.js";
 
 describe("Health Check API", () => {
-    it("should return API running status", async () => {
+    it("Should return API running status", async () => {
         const response = await request(app)
             .get("/api/v1/health");
 
