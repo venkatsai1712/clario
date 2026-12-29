@@ -1,4 +1,4 @@
-# Week 1 contracts
+# Account and health endpoints
 
 All paths start with /api/v1. Use JSON except for 204. Public user fields are id (string) and email. Auth inputs are email and password strings. Normalize email by trimming and lowercasing. Preserve password whitespace. For registration require 15–128 characters.
 

@@ -1,14 +1,13 @@
-# Product and design
+# Data flow
 
-One Express app. Routes select handlers, controllers translate HTTP input, services enforce business rules and Mongoose models persist data. Keep app creation independent of listening and connecting. For #4 expose a factory to inject a test session store and keep the default app import working. Use HttpOnly and SameSite=Lax cookies for local work. Enable Secure over HTTPS before deployment.
+Express routes pass validated requests to services. Services enforce ownership and business rules. Mongoose persists the records. Importing the app should neither open a socket nor connect to MongoDB.
 
-## Data ownership
+## Ownership
 
-Users have a unique normalized email, passwordHash and timestamps. Store only userId as identity in the server-side session. Resolve /users/me from that ID. Scope all future bill queries to the authenticated owner.
+A session identifies one user. Each query for an email, bill or reminder includes that user's ID. A user's email is normalized and unique. Passwords are stored as Argon2id hashes.
 
-## Later milestones
+## Example
 
-1. Store source events with unique (userId, externalId). Track obligations with userId, reference, amount in paise, currency, due date, status and evidence.
-2. A model proposes fields and quoted evidence from synthetic text. Validate the schema and verify amounts and identifiers against the source.
-3. Match receipts by owner, issuer, unique bill reference, amount and currency. Route ambiguous matches to review. Semantic retrieval may suggest candidates. It cannot authorize completion.
-4. Show pending bills and reminders in React. Evaluate extraction and false completions on held-out examples before deployment.
+In [the sample messages](../datasets/sample-emails.json), e1 and e2 mention the same bill, B17. They are separate events. Importing e1 twice should create one bill. Importing e2 can settle it once. The offer in e3 should do neither.
+
+An extractor proposes fields and quotes from the email. The service verifies the source, issuer, bill reference, amount in paise and currency. An account number alone can recur every month. If the evidence cannot identify one bill, keep the bill open for review.
