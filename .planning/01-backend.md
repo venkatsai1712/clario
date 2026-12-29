@@ -1,5 +1,7 @@
 # Accounts
 
+[Implementation guide](../docs/design/01-server.md)
+
 ## [CLA-001 · Serve a health check](https://github.com/venkatsai1712/clario/issues/1)
 
 Why separate the app from the listener? What does this endpoint prove if MongoDB goes down?

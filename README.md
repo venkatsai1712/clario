@@ -16,4 +16,4 @@ npm test
 
 The current test checks that the HTTP test tools load. Once the server entry point is implemented, run `npm run dev` and check `GET /api/v1/health` on port 3000.
 
-See [API contracts](docs/api-contracts.md) and [local configuration](CONTRIBUTING.md).
+See [implementation guides](docs/design/README.md), [API contracts](docs/api-contracts.md) and [local configuration](CONTRIBUTING.md).

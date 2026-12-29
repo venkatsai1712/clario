@@ -1,5 +1,7 @@
 # Bills and email intake
 
+[Implementation guide](../docs/design/02-storage.md)
+
 Start after #5. Use the authenticated user for every query. Work in server/src/modules/obligations and emails.
 
 ## CLA-006 · Create a bill

@@ -1,0 +1,73 @@
+[
+  {
+    "externalId": "e1",
+    "text": "Demo Power bill B17 for INR 1450 due 2027-01-10.",
+    "output": {
+      "label": "bill",
+      "issuer": "Demo Power",
+      "reference": "B17",
+      "currency": "INR",
+      "amountText": "1450",
+      "dueDate": "2027-01-10",
+      "evidence": {
+        "issuer": "Demo Power",
+        "reference": "bill B17",
+        "currency": "INR",
+        "amountText": "INR 1450",
+        "dueDate": "due 2027-01-10"
+      }
+    }
+  },
+  {
+    "externalId": "e2",
+    "text": "Demo Power received INR 1450 for bill B17.",
+    "output": {
+      "label": "receipt",
+      "issuer": "Demo Power",
+      "reference": "B17",
+      "currency": "INR",
+      "amountText": "1450",
+      "dueDate": null,
+      "evidence": {
+        "issuer": "Demo Power",
+        "reference": "bill B17",
+        "currency": "INR",
+        "amountText": "INR 1450",
+        "dueDate": null
+      }
+    }
+  },
+  {
+    "externalId": "e3",
+    "text": "Save on energy this weekend. See our offers.",
+    "output": {
+      "label": "irrelevant"
+    }
+  },
+  {
+    "externalId": "e4",
+    "text": "Demo Power received INR 1400 for bill B17.",
+    "output": {
+      "label": "receipt",
+      "issuer": "Demo Power",
+      "reference": "B17",
+      "currency": "INR",
+      "amountText": "1400",
+      "dueDate": null,
+      "evidence": {
+        "issuer": "Demo Power",
+        "reference": "bill B17",
+        "currency": "INR",
+        "amountText": "INR 1400",
+        "dueDate": null
+      }
+    }
+  },
+  {
+    "externalId": "e5",
+    "text": "Payment for bill B17 is pending.",
+    "output": {
+      "label": "review"
+    }
+  }
+]

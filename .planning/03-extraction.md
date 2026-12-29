@@ -1,5 +1,7 @@
 # Extract bill details
 
+[Implementation guide](../docs/design/03-extraction.md)
+
 Start after CLA-010. Work under server/src/ai. Keep synthetic mail in fixtures and use a fake provider in CI.
 
 ## CLA-011 · Isolate the model call

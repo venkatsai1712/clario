@@ -1,5 +1,7 @@
 # Dashboard, evaluation and release
 
+[Implementation guide](../docs/design/05-dashboard.md)
+
 Start after CLA-020. Use the existing React client directory and synthetic fixtures. Keep the demo narrow.
 
 ## CLA-021 · Show what needs attention

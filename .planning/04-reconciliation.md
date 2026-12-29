@@ -1,5 +1,7 @@
 # Receipts and reminders
 
+[Implementation guide](../docs/design/04-matching.md)
+
 Start after CLA-015. Work in obligations, reminders, activities and ai/retrieval. Use a fixed clock in tests.
 
 ## CLA-016 · Find matching bills
