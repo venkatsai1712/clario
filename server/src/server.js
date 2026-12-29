@@ -1,1 +1,7 @@
-// TODO CLA-001 — Serve a health check. See issue #1.
+import app from "./app.js";
+
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+    console.log(`Clario API running on port ${PORT}`);
+});

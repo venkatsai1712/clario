@@ -1,1 +1,14 @@
-// TODO CLA-001 — Serve a health check. See issue #1.
+import express from "express";
+
+const app = express();
+
+app.use(express.json());
+
+app.get("/api/v1/health", (req, res) => {
+    res.status(200).json({
+        success: true,
+        message: "Clario API is running"
+    });
+});
+
+export default app;
