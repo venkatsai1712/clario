@@ -1,1 +1,9 @@
-// TODO CLA-002 — Validate configuration and connect MongoDB. See issue #2.
+﻿import mongoose from "mongoose";
+
+export async function connectDatabase(uri) {
+    await mongoose.connect(uri, {
+        serverSelectionTimeoutMS: 5000
+    });
+
+    console.log("MongoDB connected successfully");
+}
