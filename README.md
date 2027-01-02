@@ -16,10 +16,6 @@ Take these two messages from the [sample inbox](datasets/demo-mail.json).
 
 The issuer and bill number match, but the payment is ₹50 short. Clario should keep B17 open and show the difference. If a receipt for the full ₹1,450 arrives, I should be able to check the original message and confirm the match.
 
-![Review screen design showing an exact match beside a receipt that is ₹50 short](docs/design/screens/review.svg)
-
-*Design preview · [See the other screens](docs/design/screens.md)*
-
 Clario records a user’s decision. It never moves money or verifies a bank transfer.
 
 ## How I’m building it
